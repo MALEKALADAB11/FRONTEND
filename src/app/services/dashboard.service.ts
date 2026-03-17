@@ -1,0 +1,160 @@
+import { Injectable, signal } from '@angular/core';
+import { KPI, TeamMember } from '../models';
+
+@Injectable({ providedIn: 'root' })
+export class DashboardService {
+  readonly kpis = signal<KPI[]>([
+    {
+      id: 'kpi-1',
+      label: 'Monthly Revenue',
+      value: '$284,500',
+      unit: 'USD',
+      change: 12.4,
+      changeType: 'increase',
+      trend: [210, 225, 240, 218, 260, 245, 284],
+      color: '#dc2626',
+      icon: '💰',
+      target: 300000,
+      current: 284500,
+    },
+    {
+      id: 'kpi-2',
+      label: 'Units Sold',
+      value: 47,
+      unit: 'units',
+      change: 8.2,
+      changeType: 'increase',
+      trend: [38, 42, 39, 45, 43, 46, 47],
+      color: '#7c3aed',
+      icon: '🚗',
+      target: 55,
+      current: 47,
+    },
+    {
+      id: 'kpi-3',
+      label: 'Conversion Rate',
+      value: '23.8%',
+      change: 3.1,
+      changeType: 'increase',
+      trend: [18, 20, 19, 21, 22, 23, 23.8],
+      color: '#059669',
+      icon: '📈',
+      target: 25,
+      current: 23.8,
+    },
+    {
+      id: 'kpi-4',
+      label: 'Avg Deal Size',
+      value: '$42,300',
+      unit: 'USD',
+      change: -2.1,
+      changeType: 'decrease',
+      trend: [44, 43, 45, 42, 41, 43, 42.3],
+      color: '#d97706',
+      icon: '🤝',
+      target: 45000,
+      current: 42300,
+    },
+    {
+      id: 'kpi-5',
+      label: 'Customer Satisfaction',
+      value: '4.7/5',
+      change: 0.2,
+      changeType: 'increase',
+      trend: [4.3, 4.4, 4.5, 4.5, 4.6, 4.7, 4.7],
+      color: '#0284c7',
+      icon: '⭐',
+      target: 5,
+      current: 4.7,
+    },
+    {
+      id: 'kpi-6',
+      label: 'Avg Response Time',
+      value: '4.2 min',
+      change: -18.5,
+      changeType: 'increase',
+      trend: [8, 7, 6.5, 5.8, 5.2, 4.8, 4.2],
+      color: '#059669',
+      icon: '⚡',
+      target: 5,
+      current: 4.2,
+    },
+  ]);
+
+  readonly teamMembers = signal<TeamMember[]>([
+    {
+      id: 'tm-1',
+      name: 'Sarah Mitchell',
+      role: 'Sr. Sales Advisor',
+      initials: 'SM',
+      status: 'online',
+      rank: 1,
+      score: 96,
+      sales: 47,
+      conversion: 23.8,
+      target: 55,
+      trend: 'up',
+    },
+    {
+      id: 'tm-2',
+      name: 'James Carter',
+      role: 'Sales Advisor',
+      initials: 'JC',
+      status: 'online',
+      rank: 2,
+      score: 88,
+      sales: 39,
+      conversion: 21.2,
+      target: 45,
+      trend: 'up',
+    },
+    {
+      id: 'tm-3',
+      name: 'Maria Rodriguez',
+      role: 'Sales Advisor',
+      initials: 'MR',
+      status: 'away',
+      rank: 3,
+      score: 82,
+      sales: 34,
+      conversion: 19.5,
+      target: 45,
+      trend: 'stable',
+    },
+    {
+      id: 'tm-4',
+      name: 'David Kim',
+      role: 'Junior Advisor',
+      initials: 'DK',
+      status: 'online',
+      rank: 4,
+      score: 74,
+      sales: 28,
+      conversion: 17.3,
+      target: 40,
+      trend: 'up',
+    },
+    {
+      id: 'tm-5',
+      name: 'Lisa Thompson',
+      role: 'Sales Advisor',
+      initials: 'LT',
+      status: 'offline',
+      rank: 5,
+      score: 68,
+      sales: 22,
+      conversion: 14.1,
+      target: 40,
+      trend: 'down',
+    },
+  ]);
+
+  readonly isLoading = signal<boolean>(false);
+
+  refreshData(): void {
+    this.isLoading.set(true);
+    setTimeout(() => {
+      this.isLoading.set(false);
+    }, 800);
+  }
+}

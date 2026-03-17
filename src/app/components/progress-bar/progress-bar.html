@@ -1,0 +1,17 @@
+<div class="progress-bar" [class]="'progress-bar--' + size()" role="progressbar"
+  [attr.aria-valuenow]="value()" [attr.aria-valuemin]="0" [attr.aria-valuemax]="max()"
+  [attr.aria-label]="label()">
+  @if (label() || showValue()) {
+    <div class="progress-bar__header">
+      @if (label()) { <span class="progress-bar__label">{{ label() }}</span> }
+      @if (showValue()) { <span class="progress-bar__value">{{ percentage() | number:'1.0-0' }}%</span> }
+    </div>
+  }
+  <div class="progress-bar__track">
+    <div class="progress-bar__fill"
+      [class.animated]="animated()"
+      [style.width.%]="percentage()"
+      [style.background-color]="color() || 'var(--color-primary)'">
+    </div>
+  </div>
+</div>

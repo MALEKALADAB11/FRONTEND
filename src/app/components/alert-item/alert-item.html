@@ -1,0 +1,16 @@
+<div class="alert-item" [class]="'alert-item--' + alert().type" [class.alert-item--read]="alert().read">
+  <span class="alert-item__icon" aria-hidden="true">{{ getIcon() }}</span>
+  <div class="alert-item__body">
+    <div class="alert-item__header">
+      <span class="alert-item__title">{{ alert().title }}</span>
+      <span class="alert-item__time">{{ alert().timestamp | date:'shortTime' }}</span>
+    </div>
+    <p class="alert-item__message">{{ alert().message }}</p>
+    @if (alert().actionLabel) {
+      <button class="alert-item__action" (click)="onAction()">
+        {{ alert().actionLabel }}
+      </button>
+    }
+  </div>
+  <button class="alert-item__dismiss" (click)="dismiss()" aria-label="Dismiss alert">✕</button>
+</div>

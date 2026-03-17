@@ -1,0 +1,58 @@
+<nav class="top-nav" role="navigation" aria-label="Main navigation">
+  <!-- Brand -->
+  <div class="top-nav__brand">
+    <svg class="top-nav__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.15)"/>
+      <path d="M6 20l3-8h14l3 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="10" cy="21" rx="2" ry="2" fill="white"/>
+      <ellipse cx="22" cy="21" rx="2" ry="2" fill="white"/>
+      <path d="M16 12v-4M13 10h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="top-nav__brand-name">AutoCoach <span class="top-nav__brand-ai">AI</span></span>
+  </div>
+
+  <!-- Store badge -->
+  <div class="top-nav__store">
+    <span class="top-nav__store-badge">
+      <span class="top-nav__store-icon" aria-hidden="true">🏪</span>
+      <span>{{ advisorService.advisor().store }}</span>
+      <span class="top-nav__store-id">{{ advisorService.advisor().storeId }}</span>
+    </span>
+  </div>
+
+  <!-- Right actions -->
+  <div class="top-nav__actions">
+    <!-- Notifications -->
+    <button class="top-nav__action-btn" aria-label="Notifications ({{ notificationCount }} unread)">
+      <span class="top-nav__bell" aria-hidden="true">🔔</span>
+      @if (notificationCount > 0) {
+        <span class="top-nav__badge" aria-hidden="true">{{ notificationCount }}</span>
+      }
+    </button>
+
+    <!-- Theme toggle -->
+    <button class="top-nav__action-btn top-nav__theme-btn"
+      (click)="themeService.toggleTheme()"
+      [attr.aria-label]="themeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
+      @if (themeService.isDarkMode()) {
+        <span aria-hidden="true">☀️</span>
+      } @else {
+        <span aria-hidden="true">🌙</span>
+      }
+    </button>
+
+    <!-- Advisor info -->
+    <div class="top-nav__advisor">
+      <div class="top-nav__advisor-text">
+        <span class="top-nav__advisor-name">{{ advisorService.advisor().name }}</span>
+        <span class="top-nav__advisor-role">{{ advisorService.advisor().role }}</span>
+      </div>
+      <app-avatar
+        [initials]="advisorService.advisor().initials"
+        [name]="advisorService.advisor().name"
+        [status]="advisorService.advisor().status"
+        size="md">
+      </app-avatar>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,50 @@
+<div class="chat-panel">
+  <div class="chat-panel__header">
+    <div class="chat-panel__header-info">
+      <div class="chat-panel__ai-avatar" aria-hidden="true">🤖</div>
+      <div>
+        <div class="chat-panel__title">AI Coach</div>
+        <div class="chat-panel__subtitle">
+          <span class="chat-panel__online-dot"></span>
+          Online — powered by AI
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-panel__messages" #messagesContainer role="log" aria-label="Chat messages" aria-live="polite">
+    @for (msg of coachingService.chatMessages(); track msg.id) {
+      <div class="chat-msg" [class]="'chat-msg--' + msg.role">
+        <div class="chat-msg__bubble">{{ msg.content }}</div>
+        <div class="chat-msg__time">{{ msg.timestamp | date:'shortTime' }}</div>
+      </div>
+    }
+
+    @if (coachingService.isTyping()) {
+      <div class="chat-msg chat-msg--assistant">
+        <div class="chat-msg__bubble typing-indicator" aria-label="AI is typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="chat-panel__input-area">
+    <input
+      class="chat-panel__input"
+      type="text"
+      placeholder="Ask your AI Coach..."
+      [(ngModel)]="messageInput"
+      (keydown)="onKeyDown($event)"
+      aria-label="Chat message input"
+      [disabled]="coachingService.isTyping()"
+    />
+    <button
+      class="chat-panel__send"
+      (click)="sendMessage()"
+      [disabled]="!messageInput.trim() || coachingService.isTyping()"
+      aria-label="Send message">
+      ➤
+    </button>
+  </div>
+</div>

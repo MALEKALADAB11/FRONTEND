@@ -1,0 +1,35 @@
+<div class="coaching-card" [class.dismissed]="card().dismissed">
+  <div class="coaching-card__header">
+    <span class="coaching-card__category" [style.background-color]="getCategoryColor() + '20'" [style.color]="getCategoryColor()">
+      {{ card().category }}
+    </span>
+    <span class="coaching-card__priority" [style.color]="getPriorityColor()">
+      ● {{ card().priority }}
+    </span>
+    <button class="coaching-card__dismiss" (click)="dismiss()" aria-label="Dismiss coaching tip">✕</button>
+  </div>
+
+  <h4 class="coaching-card__title">{{ card().title }}</h4>
+  <p class="coaching-card__suggestion">{{ card().suggestion }}</p>
+
+  <div class="coaching-card__metrics">
+    <div class="coaching-card__score">
+      <div class="coaching-card__score-track">
+        <div class="coaching-card__score-fill" [style.width.%]="card().auditScore"></div>
+      </div>
+      <span class="coaching-card__score-label">Audit: {{ card().auditScore }}%</span>
+    </div>
+    <div class="coaching-card__improvement">
+      <span>+{{ card().improvement }}%</span>
+      <span class="coaching-card__improvement-label">potential lift</span>
+    </div>
+  </div>
+
+  @if (card().tags.length > 0) {
+    <div class="coaching-card__tags">
+      @for (tag of card().tags; track tag) {
+        <span class="coaching-card__tag">#{{ tag }}</span>
+      }
+    </div>
+  }
+</div>

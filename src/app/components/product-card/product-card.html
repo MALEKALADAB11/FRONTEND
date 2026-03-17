@@ -1,0 +1,43 @@
+<div class="product-card">
+  <div class="product-card__header">
+    <span class="product-card__category">{{ product().category }}</span>
+    @if (product().badge) {
+      <span class="product-card__badge" [style.background-color]="getBadgeColor()">
+        {{ product().badge }}
+      </span>
+    }
+  </div>
+
+  <h4 class="product-card__name">{{ product().name }}</h4>
+  <p class="product-card__description">{{ product().description }}</p>
+
+  <div class="product-card__price-row">
+    <span class="product-card__price">${{ product().price | number:'1.0-0' }}</span>
+    <span class="product-card__margin">{{ product().margin }}% margin</span>
+  </div>
+
+  <div class="product-card__ai-score">
+    <div class="product-card__ai-label">
+      <span>🤖 AI Score</span>
+      <span class="product-card__score-value">{{ product().aiScore }}</span>
+    </div>
+    <div class="product-card__score-track">
+      <div class="product-card__score-fill" [style.width.%]="product().aiScore"></div>
+    </div>
+  </div>
+
+  <div class="product-card__footer">
+    <span class="product-card__stock">
+      @if (product().stock < 10) {
+        <span class="product-card__stock--low">⚠ {{ product().stock }} left</span>
+      } @else {
+        <span>{{ product().stock }} in stock</span>
+      }
+    </span>
+    <span class="product-card__sold">{{ product().sold }} sold</span>
+  </div>
+
+  <button class="product-card__recommend" (click)="recommend()">
+    Recommend to Customer →
+  </button>
+</div>

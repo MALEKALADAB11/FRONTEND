@@ -1,0 +1,157 @@
+// ── Breakpoint Variables ──────────────────────────────────────────────────────
+
+$bp-mobile: 320px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1280px;
+$bp-ultrawide: 1536px;
+
+// ── Breakpoint Mixins ─────────────────────────────────────────────────────────
+
+@mixin mobile {
+  @media (max-width: #{$bp-tablet - 1}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin tablet-only {
+  @media (min-width: #{$bp-tablet}) and (max-width: #{$bp-desktop - 1}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-desktop}) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: #{$bp-wide}) {
+    @content;
+  }
+}
+
+@mixin ultrawide {
+  @media (min-width: #{$bp-ultrawide}) {
+    @content;
+  }
+}
+
+@mixin below-desktop {
+  @media (max-width: #{$bp-desktop - 1}) {
+    @content;
+  }
+}
+
+// ── Show / Hide Utilities ─────────────────────────────────────────────────────
+
+.hide-mobile {
+  @include mobile {
+    display: none !important;
+  }
+}
+
+.hide-tablet {
+  @include tablet-only {
+    display: none !important;
+  }
+}
+
+.hide-desktop {
+  @include desktop {
+    display: none !important;
+  }
+}
+
+.show-mobile-only {
+  @include tablet {
+    display: none !important;
+  }
+}
+
+.show-tablet-only {
+  @include mobile {
+    display: none !important;
+  }
+  @include desktop {
+    display: none !important;
+  }
+}
+
+// ── Responsive Container ──────────────────────────────────────────────────────
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+
+  @include tablet {
+    padding: 0 var(--space-6);
+  }
+
+  @include desktop {
+    padding: 0 var(--space-8);
+    max-width: 1400px;
+  }
+}
+
+// ── Responsive Grid Utilities ─────────────────────────────────────────────────
+
+.grid-responsive-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.grid-responsive-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.grid-responsive-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ── Responsive Text ───────────────────────────────────────────────────────────
+
+.text-responsive {
+  font-size: var(--font-size-sm);
+
+  @include tablet {
+    font-size: var(--font-size-base);
+  }
+
+  @include desktop {
+    font-size: var(--font-size-lg);
+  }
+}
