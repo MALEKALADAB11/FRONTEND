@@ -1,0 +1,73 @@
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+  font-family: var(--font-ui);
+  position: relative;
+  flex-shrink: 0;
+  user-select: none;
+
+  &--sm {
+    width: 28px;
+    height: 28px;
+
+    .avatar__initials { font-size: 0.625rem; }
+  }
+
+  &--md {
+    width: 40px;
+    height: 40px;
+
+    .avatar__initials { font-size: 0.75rem; }
+  }
+
+  &--lg {
+    width: 56px;
+    height: 56px;
+
+    .avatar__initials { font-size: 1rem; }
+  }
+
+  &--xl {
+    width: 72px;
+    height: 72px;
+
+    .avatar__initials { font-size: 1.25rem; }
+  }
+}
+
+.avatar__initials {
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.avatar__status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+
+  &--online  { background-color: #059669; }
+  &--offline { background-color: #94a3b8; }
+  &--away    { background-color: #d97706; }
+}
+
+.avatar--sm .avatar__status {
+  width: 8px;
+  height: 8px;
+  border-width: 1.5px;
+}
+
+.avatar--lg .avatar__status,
+.avatar--xl .avatar__status {
+  width: 13px;
+  height: 13px;
+  border-width: 2.5px;
+}

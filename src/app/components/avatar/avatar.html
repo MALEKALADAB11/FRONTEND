@@ -1,0 +1,6 @@
+<div class="avatar" [class]="'avatar--' + size()" [style.background]="gradient() || 'linear-gradient(135deg, #dc2626, #b91c1c)'">
+  <span class="avatar__initials">{{ initials() }}</span>
+  @if (status()) {
+    <span class="avatar__status" [class]="'avatar__status--' + status()" [attr.aria-label]="'Status: ' + status()"></span>
+  }
+</div>

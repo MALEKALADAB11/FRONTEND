@@ -1,0 +1,85 @@
+<aside class="sidebar" role="complementary" aria-label="Advisor sidebar">
+
+  <!-- Advisor Profile Card -->
+  <div class="sidebar__profile">
+    <div class="sidebar__profile-avatar">
+      <app-avatar
+        [initials]="advisorService.advisor().initials"
+        [name]="advisorService.advisor().name"
+        [status]="advisorService.advisor().status"
+        size="xl">
+      </app-avatar>
+    </div>
+    <div class="sidebar__profile-info">
+      <h2 class="sidebar__profile-name">{{ advisorService.advisor().name }}</h2>
+      <p class="sidebar__profile-role">{{ advisorService.advisor().role }}</p>
+      <div class="sidebar__profile-store">
+        <span>🏪</span>
+        <span>{{ advisorService.advisor().store }}</span>
+      </div>
+      <div class="sidebar__rating">
+        <span class="sidebar__rating-stars">⭐⭐⭐⭐⭐</span>
+        <span class="sidebar__rating-value">{{ advisorService.advisor().rating }}</span>
+        <span class="sidebar__rating-exp">· {{ advisorService.advisor().yearsExperience }}yr exp</span>
+      </div>
+    </div>
+
+    <!-- Credentials -->
+    <div class="sidebar__credentials">
+      @for (cred of advisorService.credentials(); track cred.id) {
+        <div class="sidebar__cred" [class.sidebar__cred--unearned]="!cred.earned"
+          [style.border-color]="cred.earned ? cred.color : 'transparent'"
+          [attr.title]="cred.name">
+          <span class="sidebar__cred-icon">{{ cred.icon }}</span>
+          <span class="sidebar__cred-name">{{ cred.name }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="sidebar__divider"></div>
+
+  <!-- KPI Strip -->
+  <div class="sidebar__section">
+    <h3 class="sidebar__section-title">Performance</h3>
+    <div class="sidebar__kpi-strip">
+      @for (kpi of kpiStrip; track kpi.label) {
+        <app-kpi-mini [kpi]="kpi"></app-kpi-mini>
+      }
+    </div>
+  </div>
+
+  <div class="sidebar__divider"></div>
+
+  <!-- Coaching Cards -->
+  <div class="sidebar__section">
+    <h3 class="sidebar__section-title">
+      🤖 AI Coaching
+      <span class="sidebar__section-badge">{{ visibleCards.length }}</span>
+    </h3>
+    <div class="sidebar__coaching-list">
+      @for (card of visibleCards; track card.id) {
+        <app-coaching-card [card]="card" (dismissed)="dismissCard($event)"></app-coaching-card>
+      }
+      @if (visibleCards.length === 0) {
+        <p class="sidebar__empty-state">All tips reviewed! Great work 🎉</p>
+      }
+    </div>
+  </div>
+
+  <div class="sidebar__divider"></div>
+
+  <!-- Alerts -->
+  <div class="sidebar__section sidebar__section--alerts">
+    <h3 class="sidebar__section-title">
+      🔔 Alerts
+      <span class="sidebar__section-badge sidebar__section-badge--red">{{ alerts.length }}</span>
+    </h3>
+    <div class="sidebar__alerts-list">
+      @for (alert of alerts; track alert.id) {
+        <app-alert-item [alert]="alert" (dismissed)="dismissAlert($event)"></app-alert-item>
+      }
+    </div>
+  </div>
+
+</aside>

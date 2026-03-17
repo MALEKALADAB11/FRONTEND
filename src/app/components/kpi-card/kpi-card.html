@@ -1,0 +1,28 @@
+<div class="kpi-card" [style.--kpi-color]="kpi().color || 'var(--color-primary)'">
+  <div class="kpi-card__header">
+    <div class="kpi-card__icon-label">
+      @if (kpi().icon) {
+        <span class="kpi-card__icon" aria-hidden="true">{{ kpi().icon }}</span>
+      }
+      <span class="kpi-card__label">{{ kpi().label }}</span>
+    </div>
+    <span class="kpi-card__trend-indicator" [class]="'kpi-card__trend--' + trendClass()">
+      {{ trendIndicator() }}
+    </span>
+  </div>
+
+  <div class="kpi-card__value">{{ kpi().value }}</div>
+
+  <div class="kpi-card__change" [class]="'kpi-card__change--' + trendClass()">
+    <span>{{ kpi().change > 0 ? '+' : '' }}{{ kpi().change }}%</span>
+    <span class="kpi-card__change-label">vs last month</span>
+  </div>
+
+  @if (kpi().trend.length > 0) {
+    <div class="kpi-card__sparkline" aria-hidden="true">
+      @for (h of barHeights(); track $index) {
+        <div class="kpi-card__bar" [style.height.%]="h"></div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,80 @@
+<div class="dashboard" [class.dashboard--collapsed]="sidebarCollapsed()">
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Main content -->
+  <main class="dashboard__main" role="main">
+
+    <!-- Page header -->
+    <div class="dashboard__page-header">
+      <div>
+        <h1 class="dashboard__page-title">Sales Dashboard</h1>
+        <p class="dashboard__page-subtitle">Welcome back! Here's your performance overview.</p>
+      </div>
+      <button class="dashboard__refresh-btn" (click)="dashboardService.refreshData()" aria-label="Refresh data">
+        <span [class.spin]="dashboardService.isLoading()" aria-hidden="true">↻</span>
+        Refresh
+      </button>
+    </div>
+
+    <!-- KPI Cards grid -->
+    <section class="dashboard__section" aria-label="Key Performance Indicators">
+      <div class="kpi-grid">
+        @for (kpi of dashboardService.kpis(); track kpi.id) {
+          <app-kpi-card [kpi]="kpi"></app-kpi-card>
+        }
+      </div>
+    </section>
+
+    <!-- Performance table -->
+    <section class="dashboard__section" aria-label="Team Performance">
+      <div class="dashboard__card">
+        <div class="dashboard__card-header">
+          <h2 class="dashboard__card-title">👥 Team Performance</h2>
+          <span class="dashboard__card-subtitle">This month's leaderboard</span>
+        </div>
+        <app-performance-table [members]="dashboardService.teamMembers()"></app-performance-table>
+      </div>
+    </section>
+
+    <!-- Products section -->
+    <section class="dashboard__section" aria-label="Product Recommendations">
+      <div class="dashboard__card">
+        <div class="dashboard__card-header">
+          <h2 class="dashboard__card-title">🚗 AI Product Recommendations</h2>
+          <div class="dashboard__filter-pills">
+            @for (cat of categories; track cat) {
+              <button class="filter-pill"
+                [class.filter-pill--active]="productService.selectedCategory() === cat"
+                (click)="productService.filterByCategory(cat)">
+                {{ cat }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="products-grid">
+          @for (product of productService.filteredProducts(); track product.id) {
+            <app-product-card [product]="product"></app-product-card>
+          }
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Chat Panel -->
+  <div class="chat-float" [class.chat-float--open]="chatOpen()">
+    <button class="chat-float__toggle" (click)="toggleChat()" [attr.aria-expanded]="chatOpen()" aria-label="Toggle AI Coach chat">
+      @if (chatOpen()) {
+        <span aria-hidden="true">✕</span>
+      } @else {
+        <span aria-hidden="true">🤖</span>
+      }
+    </button>
+    @if (chatOpen()) {
+      <div class="chat-float__panel">
+        <app-chat-panel></app-chat-panel>
+      </div>
+    }
+  </div>
+</div>

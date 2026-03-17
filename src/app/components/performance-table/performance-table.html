@@ -1,0 +1,55 @@
+<div class="perf-table-wrapper">
+  <table class="perf-table" role="table" aria-label="Team Performance">
+    <thead class="perf-table__head">
+      <tr>
+        <th scope="col">Rank</th>
+        <th scope="col">Advisor</th>
+        <th scope="col">Status</th>
+        <th scope="col">Sales</th>
+        <th scope="col">Conversion</th>
+        <th scope="col">Progress</th>
+        <th scope="col">Trend</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (member of members(); track member.id) {
+        <tr class="perf-table__row">
+          <td class="perf-table__rank">
+            <span class="rank-badge" [class.rank-badge--top]="member.rank <= 3">
+              #{{ member.rank }}
+            </span>
+          </td>
+          <td class="perf-table__advisor">
+            <app-avatar [initials]="member.initials" [name]="member.name" size="sm"></app-avatar>
+            <div class="perf-table__advisor-info">
+              <span class="perf-table__advisor-name">{{ member.name }}</span>
+              <span class="perf-table__advisor-role">{{ member.role }}</span>
+            </div>
+          </td>
+          <td>
+            <app-status-badge [status]="member.status"></app-status-badge>
+          </td>
+          <td class="perf-table__sales">
+            <span class="perf-table__sales-value">{{ member.sales }}</span>
+            <span class="perf-table__sales-target">/ {{ member.target }}</span>
+          </td>
+          <td class="perf-table__conversion">
+            {{ member.conversion }}%
+          </td>
+          <td class="perf-table__progress">
+            <app-progress-bar
+              [value]="member.sales"
+              [max]="member.target"
+              size="sm">
+            </app-progress-bar>
+          </td>
+          <td>
+            <span class="trend-icon" [class]="getTrendClass(member.trend)">
+              {{ getTrendIcon(member.trend) }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
